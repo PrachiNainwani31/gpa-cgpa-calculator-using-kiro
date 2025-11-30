@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPA & CGPA Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>GPA & CGPA Calculator</h1>
+            <p class="subtitle">Calculate your academic performance with ease</p>
+        </header>
+        
+        <!-- GPA Calculator Section -->
+        <section class="calculator-card">
+            <div class="card-header">
+                <h2>GPA Calculator</h2>
+                <p class="card-description">Add your subjects to calculate semester GPA</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="input-group">
+                    <input type="text" id="subject-name" placeholder="Subject Name" class="input-field">
+                    <input type="number" id="credits" placeholder="Credits" min="1" step="1" class="input-field">
+                    <select id="grade" class="input-field">
+                        <option value="">Select Grade</option>
+                        <option value="4.0">A (4.0)</option>
+                        <option value="3.7">A- (3.7)</option>
+                        <option value="3.3">B+ (3.3)</option>
+                        <option value="3.0">B (3.0)</option>
+                        <option value="2.7">B- (2.7)</option>
+                        <option value="2.3">C+ (2.3)</option>
+                        <option value="2.0">C (2.0)</option>
+                        <option value="1.7">C- (1.7)</option>
+                        <option value="1.3">D+ (1.3)</option>
+                        <option value="1.0">D (1.0)</option>
+                        <option value="0.0">F (0.0)</option>
+                    </select>
+                    <button id="add-subject" class="btn-primary">Add Subject</button>
+                </div>
+                
+                <div id="subjects-list" class="items-list"></div>
+                
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="result-label">Current GPA</span>
+                        <span class="result-value" id="gpa-result">0.00</span>
+                    </div>
+                    <div class="result-divider"></div>
+                    <div class="result-item">
+                        <span class="result-label">Total Credits</span>
+                        <span class="result-value" id="total-credits">0</span>
+                    </div>
+                </div>
+                
+                <button id="reset-gpa" class="btn-reset">Reset All</button>
+            </div>
+        </section>
+
+        <!-- CGPA Calculator Section -->
+        <section class="calculator-card">
+            <div class="card-header">
+                <h2>CGPA Calculator</h2>
+                <p class="card-description">Add your semester GPAs to calculate cumulative GPA</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="input-group">
+                    <input type="text" id="semester-name" placeholder="Semester Name" class="input-field">
+                    <input type="number" id="semester-gpa" placeholder="GPA" min="0" max="4" step="0.01" class="input-field">
+                    <input type="number" id="semester-credits" placeholder="Credits" min="1" step="1" class="input-field">
+                    <button id="add-semester" class="btn-primary">Add Semester</button>
+                </div>
+                
+                <div id="semesters-list" class="items-list"></div>
+                
+                <div class="result-card">
+                    <div class="result-item">
+                        <span class="result-label">CGPA</span>
+                        <span class="result-value" id="cgpa-result">0.00</span>
+                    </div>
+                    <div class="result-divider"></div>
+                    <div class="result-item">
+                        <span class="result-label">Total Credits</span>
+                        <span class="result-value" id="cgpa-total-credits">0</span>
+                    </div>
+                </div>
+                
+                <button id="reset-cgpa" class="btn-reset">Reset All</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
